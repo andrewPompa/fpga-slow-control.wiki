@@ -3,7 +3,11 @@ Aplikacja ma posłużyć do zbierania statystyk z układów FPGA oraz umożliwi�
 ## *Architektura*
 ![Architektura rozwiązania](https://raw.githubusercontent.com/andrewPompa/fpga-slow-control/master/docs/architektura.jpg)
 ### Aplikacja webowa
+Zawiera projekt logiczny systemu(?) przechowywany w niewielkiej bazie danych (lub pliku konfiguracyjnym). Na jej podstawie aplikacja weryfikować będzie poprawność żądań odczytu/zapisu (adres, ilość słów i przesłane dane binarne). 
 
+Użytkownik może pobierać dane na żądanie (np. ilość wysłanych danych przez jeden z układów) lub cyklicznie (np. temperaturę procesora układu co 1 sekundę) i wyświetlać wykres tej wartości w dziedzinie czasu. 
+
+Użytkownik może wpisywać dane do rejestrów pamięci z poziomu GUI.
 ### Aplikacja konsolowa
 Posłuży do pisania/pobierania z pamięci. Nie będzie posiadać logicznego obrazu i podziału systemu, traktując wszystkie adresy jakby należały do jednego bloku.
 
