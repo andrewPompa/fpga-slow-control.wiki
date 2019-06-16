@@ -2,6 +2,8 @@
 ### Hardware `Zybo Zynq-7000`
 ![alt text](https://github.com/andrewPompa/fpga-slow-control/blob/master/docs/bram-with-gpio.jpg "BRAM controller z GPIO")
 Po przejściu wszystkich kroków generacji, Vivado stworzyło pliki `hw-decription` które można wykorzystać jako podstawę do zbudowania petalinux-a
+
+Ethernet nie działa od razu, [zmiany jakie należy wprowadzić](http://igorfreire.com.br/blog/#zynq-ethernet-interface-zybo-board)
 ### Konfiguracja dystrybucji
 ```
 petalinux-create --type project --template zynq --name bram-gpio
