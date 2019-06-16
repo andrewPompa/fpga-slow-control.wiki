@@ -1,5 +1,5 @@
 ## BRAM i GPIO
-### Hardware
+### Hardware `Zybo Zynq-7000`
 ![alt text](https://github.com/andrewPompa/fpga-slow-control/blob/master/docs/bram-with-gpio.jpg "BRAM controller z GPIO")
 Po przejściu wszystkich kroków generacji, Vivado stworzyło pliki `hw-decription` które można wykorzystać jako podstawę do zbudowania petalinux-a
 ### Konfiguracja dystrybucji
@@ -11,6 +11,9 @@ cd <petalinux-project-location>
 petalinux-config -c rootfs
 ``` 
 Dodajemy odpowiednie biblioteki. Do wysyłki plików do FPGA przez USB konieczne jest wykorzystanie `sz/rz` czyli `lrzsz`: `Configuration → Filesystem Packages  → console  → network  → lrzsz`
+
+`petalinux-config -c kernel`
+Dodanie odpowiednich bibliotek do kernel-a linux-a np. `python`
 ``` 
 petalinux-build
 cd images/linux/
