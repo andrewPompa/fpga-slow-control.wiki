@@ -22,3 +22,16 @@ cd images/linux/
 petalinux-package --boot --fsbl zynq_fsbl.elf --fpga bram_example_wrapper.bit --uboot --force
  ```
 Wygenerowane pliki `images/linux/BOOT.BIN` i `images/linux/image.ub` przenosimy na kartę SD
+### Kroki instalacji dla `Zynq UltraScale+ ZCU102`
+**v1**, [informacje o komendach](https://www.xilinx.com/support/documentation/sw_manuals/xilinx2016_4/ug1157-petalinux-tools-command-line-guide.pdf), [ubuntu na zc102](https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18841937/Zynq+UltraScale+MPSoC+Ubuntu+part+2+-+Building+and+Running+the+Ubuntu+Desktop+From+Sources):
+```
+petalinux-create --type project --template zynqMP --name slow-control-v1
+cd ../../hardware/
+petalinux-config --get-hw-description -p ~/fpga/petalinux/slow-control-v1/
+petalinux-config -c kernel
+petalinux-config -c rootfs
+petalinux-build
+petalinux-build -c bootloader -x distclean
+petalinux-package --boot --fsbl images/linux/zynqmp_fsbl.elf --u-boot images/linux/u-boot.elf
+
+```
