@@ -35,3 +35,16 @@ petalinux-build -c bootloader -x distclean
 petalinux-package --boot --fsbl images/linux/zynqmp_fsbl.elf --u-boot images/linux/u-boot.elf
 
 ```
+
+### Kroki instalacji dla `Zynq UltraScale+ ZCU104`
+```
+petalinux-create --type project --template zynqMP --name zcu104-bram-test
+cd ../hardware/zcu-104-bram/bram-test.sdk/
+petalinux-config --get-hw-description -p ~/fpga/petalinux/zcu104-bram-test/
+cd ~/fpga/petalinux/zcu104-bram-test/
+petalinux-config -c kernel
+petalinux-config -c rootfs
+petalinux-build -v
+cd linux/kernel
+petalinux-package --boot --cpu a53_x64 --fpga design_1_wrapper.bit  --u-boot u-boot.elf --force
+```
