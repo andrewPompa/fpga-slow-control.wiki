@@ -48,3 +48,6 @@ petalinux-build -v
 cd linux/kernel
 petalinux-package --boot --cpu a53_x64 --fpga design_1_wrapper.bit  --u-boot u-boot.elf --force
 ```
+
+### Przydatne komendy
+* dmesg - logi z uruchomienia linuxa
