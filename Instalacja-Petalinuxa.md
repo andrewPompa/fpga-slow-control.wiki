@@ -45,7 +45,7 @@ petalinux-config -c rootfs
 petalinux-build
 cd images/linux/ && petalinux-package --boot --fsbl zynqmp_fsbl.elf --fpga system.bit --u-boot --pmufw pmufw.elf  --force && cd ../..
 ```
-#### Zmiany w `device-tree`:
+#### Zmiany w `device-tree` (ethernet i karta SD):
 ```
 /include/ "system-conf.dtsi"
 / {
@@ -66,6 +66,12 @@ phy-handle = <&phyc>;
 	no-1-8-v;
 	disable-wp;
 };
+```
+#### ustawienia częstotlwości mniejszych nić 1G dla ethernet-u (trzeba mieć włączone narzędzie `ethtool` z `rootfs`):
+```
+ifconfig eth0 up
+ethtool -s eth0 speed 10 duplex full autoneg on
+ethtool eth0
 ```
 ### Przydatne komendy
 * dmesg - logi z uruchomienia linuxa
