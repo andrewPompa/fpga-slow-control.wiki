@@ -36,18 +36,36 @@ petalinux-package --boot --fsbl images/linux/zynqmp_fsbl.elf --u-boot images/lin
 
 ```
 
-### Kroki instalacji dla `Zynq UltraScale+ ZCU104`
+### Kroki instalacji dla `Zynq UltraScale+ ZCU104` (petalinux `2018.3`)
 ```
-petalinux-create --type project --template zynqMP --name zcu104-bram-test
-cd ../hardware/zcu-104-bram/bram-test.sdk/
-petalinux-config --get-hw-description -p ~/fpga/petalinux/zcu104-bram-test/
-cd ~/fpga/petalinux/zcu104-bram-test/
+petalinux-create --type project --template zynqMP --name zcu104_bram
+petalinux-config --get-hw-description <zcu104_mio.sdk/>
 petalinux-config -c kernel
 petalinux-config -c rootfs
-petalinux-build -v
-cd linux/kernel
-petalinux-package --boot --cpu a53_x64 --fpga design_1_wrapper.bit  --u-boot u-boot.elf --force
+petalinux-build
+cd images/linux/ && petalinux-package --boot --fsbl zynqmp_fsbl.elf --fpga system.bit --u-boot --pmufw pmufw.elf  --force && cd ../..
 ```
+#### Zmiany w `device-tree`:
+```
+/include/ "system-conf.dtsi"
+/ {
+};
 
+&gem3 {
+phy-handle = <&phyc>;
+	phyc: phy@c {
+		reg = <0xc>;
+		ti,rx-internal-delay = <0x8>;
+		ti,tx-internal-delay = <0xa>;
+		ti,fifo-depth = <0x1>;
+		ti,rxctrl-strap-worka;
+	};
+};
+
+&sdhci1 {
+	no-1-8-v;
+	disable-wp;
+};
+```
 ### Przydatne komendy
 * dmesg - logi z uruchomienia linuxa
